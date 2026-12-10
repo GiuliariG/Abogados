@@ -65,17 +65,56 @@ document.addEventListener('DOMContentLoaded', () => {
     draw();
   }
 
-  // 0c. Smooth Scroll Parallax
-  const parallaxEls = document.querySelectorAll('[data-parallax]');
+  // 0c. Entradas al scroll (IntersectionObserver). El contenido es visible por defecto;
+  //     solo se oculta bajo html.js y reaparece al entrar en pantalla.
+  document.querySelectorAll('[data-stagger]').forEach((group) => {
+    Array.from(group.children).forEach((child, i) => {
+      child.style.setProperty('--d', `${Math.min(i * 80, 400)}ms`);
+    });
+  });
+  const revealEls = document.querySelectorAll('[data-reveal], [data-stagger] > *');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const target = entry.target._revealTarget || entry.target;
+          target.classList.add('is-in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    revealEls.forEach((el) => {
+      // Un elemento con clip-path cerrado no cuenta como visible: se observa su marco.
+      if (el.dataset.reveal === 'wipe') {
+        el.parentElement._revealTarget = el;
+        io.observe(el.parentElement);
+      } else {
+        io.observe(el);
+      }
+    });
+  } else {
+    revealEls.forEach((el) => el.classList.add('is-in'));
+  }
+
+  // 0d. Parallax suave. Usa la propiedad CSS `translate` para no chocar con otros transform.
+  //     Con data-parallax-clamp la imagen nunca se sale de su marco.
+  const parallaxEls = Array.from(document.querySelectorAll('[data-parallax]'));
   if (parallaxEls.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     let ticking = false;
     const updateParallax = () => {
       const vh = window.innerHeight;
       parallaxEls.forEach((el) => {
+        const clamp = el.hasAttribute('data-parallax-clamp');
+        const frame = clamp ? el.parentElement : el;
+        const rect = frame.getBoundingClientRect();
+        if (rect.bottom < -200 || rect.top > vh + 200) return;
         const speed = parseFloat(el.dataset.parallax) || 0.1;
-        const rect = el.getBoundingClientRect();
-        const offset = (rect.top + rect.height / 2 - vh / 2) * speed;
-        el.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
+        let offset = (rect.top + rect.height / 2 - vh / 2) * speed;
+        if (clamp) {
+          const max = Math.max(0, (el.offsetHeight - frame.offsetHeight) / 2);
+          offset = Math.max(-max, Math.min(max, offset));
+        }
+        el.style.translate = `0 ${offset.toFixed(1)}px`;
       });
       ticking = false;
     };
@@ -85,6 +124,7 @@ document.addEventListener('DOMContentLoaded', () => {
         ticking = true;
       }
     }, { passive: true });
+    window.addEventListener('resize', updateParallax);
     updateParallax();
   }
 

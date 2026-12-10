@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>document.documentElement.classList.add('js');</script>
   <title>GIULIARI'S ROOF | Techos y Protección Residencial en Atlanta</title>
   <meta name="description" content="GIULIARI'S ROOF: Instalación, reparación e inspección de techos en Atlanta, Georgia. Materiales certificados, garantía por escrito y presupuestos transparentes." />
 
-  <!-- Google Fonts: Max 2 Typefaces (Playfair Display + Plus Jakarta Sans) -->
+  <!-- Google Fonts: Max 2 Typefaces (Barlow Condensed + Public Sans) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -51,18 +52,17 @@
          HERO SECTION (Max 8-word headline + subheadline + CTA + Social Proof)
          =================================================================== -->
     <section class="hero">
-      <canvas id="reactbits-bg" aria-hidden="true"></canvas>
       <div class="container grid-12 hero-grid">
         <div class="hero-content">
-          <span class="eyebrow">Atlanta, Georgia · Licenciados y Asegurados</span>
+          <span class="eyebrow" data-reveal style="--d:0ms">Atlanta, Georgia · Licenciados y Asegurados</span>
           <h1 class="serif hero-headline" data-split-text>
             Techos que protegen tu hogar en Atlanta.
           </h1>
-          <p class="hero-subheadline">
+          <p class="hero-subheadline" data-reveal style="--d:450ms">
             Instalación arquitectónica, reparación rápida tras tormentas e inspecciones gratuitas con garantía escrita de hasta 30 años.
           </p>
 
-          <div class="hero-actions">
+          <div class="hero-actions" data-reveal style="--d:600ms">
             <button type="button" class="btn btn-primary open-booking-btn">
               Reservar inspección gratis
             </button>
@@ -71,7 +71,7 @@
             </a>
           </div>
 
-          <div class="social-proof" aria-label="Calificación de clientes">
+          <div class="social-proof" data-reveal style="--d:750ms" aria-label="Calificación de clientes">
             <span class="stars" aria-hidden="true">★★★★★</span>
             <span><strong>4.9 / 5</strong> · +320 propietarios en Atlanta confían en nosotros</span>
           </div>
@@ -82,12 +82,15 @@
             src="assets/hero-roof.jpg"
             alt="Residencia moderna en Atlanta con techo nuevo de tejas arquitectónicas oscuras bajo luz suave de la mañana"
             class="hero-video-img"
+            data-reveal="wipe"
+            data-parallax="-0.1"
+            data-parallax-clamp
           />
-          <div class="hero-media-badge">
+          <div class="hero-media-badge" data-reveal style="--d:1100ms">
             <span class="pulse-dot" aria-hidden="true"></span>
             <div>
-              <div style="font-weight: 700; font-size: 0.875rem; color: var(--color-blue);">Proyecto en Buckhead, Atlanta</div>
-              <div style="font-size: 0.75rem; color: var(--color-text-muted);">Instalación completada en 48 horas</div>
+              <div class="badge-title">Proyecto en Buckhead, Atlanta</div>
+              <div class="badge-sub">Instalación completada en 48 horas</div>
             </div>
           </div>
         </div>
@@ -99,7 +102,7 @@
          =================================================================== -->
     <section id="servicios" class="section">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header" data-reveal>
           <span class="eyebrow">Servicios y Tarifas Transparentes</span>
           <h2 class="serif section-title">Soluciones claras para cada techo</h2>
           <p class="section-subtitle">
@@ -120,7 +123,7 @@
         </div>
 
         <!-- Tab 1: Instalación -->
-        <div class="tab-panel active" id="tab-instalacion" role="tabpanel" aria-labelledby="btn-instalacion">
+        <div class="tab-panel active" data-stagger id="tab-instalacion" role="tabpanel" aria-labelledby="btn-instalacion">
           <article class="service-card">
             <div>
               <h3 class="serif" style="font-size: 1.5rem;">Techo Arquitectónico</h3>
@@ -165,7 +168,7 @@
         </div>
 
         <!-- Tab 2: Reparación -->
-        <div class="tab-panel" id="tab-reparacion" role="tabpanel" aria-labelledby="btn-reparacion">
+        <div class="tab-panel" data-stagger id="tab-reparacion" role="tabpanel" aria-labelledby="btn-reparacion">
           <article class="service-card">
             <div>
               <h3 class="serif" style="font-size: 1.5rem;">Reparación de Goteras</h3>
@@ -210,7 +213,7 @@
         </div>
 
         <!-- Tab 3: Inspección y Tormentas -->
-        <div class="tab-panel" id="tab-inspeccion" role="tabpanel" aria-labelledby="btn-inspeccion">
+        <div class="tab-panel" data-stagger id="tab-inspeccion" role="tabpanel" aria-labelledby="btn-inspeccion">
           <article class="service-card">
             <div>
               <h3 class="serif" style="font-size: 1.5rem;">Inspección con Dron</h3>
@@ -261,7 +264,7 @@
          =================================================================== -->
     <section id="antes-despues" class="section ba-section">
       <div class="container grid-12 ba-grid">
-        <div class="ba-info">
+        <div class="ba-info" data-reveal>
           <span class="eyebrow">Transformación Real en Atlanta</span>
           <h2 class="serif section-title">Antes y después de nuestro trabajo</h2>
           <p class="section-subtitle" style="margin-bottom: var(--space-4);">
@@ -272,7 +275,7 @@
           </button>
         </div>
 
-        <div class="ba-wrapper" id="ba-container">
+        <div class="ba-wrapper" id="ba-container" data-reveal style="--d:150ms">
           <img
             src="assets/roof-after.jpg"
             alt="Techo residencial en Atlanta después de la renovación con tejas arquitectónicas nuevas"
@@ -307,7 +310,7 @@
          =================================================================== -->
     <section id="instagram" class="section">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header" data-reveal>
           <span class="eyebrow">@giuliarisroof.atl</span>
           <h2 class="serif section-title">Proyectos recientes en Instagram</h2>
           <p class="section-subtitle">
@@ -315,7 +318,7 @@
           </p>
         </div>
 
-        <div class="ig-grid">
+        <div class="ig-grid" data-stagger>
           <a href="#instagram" class="ig-card" aria-label="Ver proyecto en Buckhead">
             <img src="assets/hero-roof.jpg" alt="Residencia en Buckhead con techo nuevo de tejas oscuras" />
             <div class="ig-overlay">Buckhead · Techo arquitectónico charcoal + remates en cobre.</div>
@@ -341,12 +344,12 @@
          =================================================================== -->
     <section id="testimonios" class="section" style="background-color: var(--color-surface-alt);">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header" data-reveal>
           <span class="eyebrow">Voces de Atlanta</span>
           <h2 class="serif section-title">Lo que dicen nuestros clientes</h2>
         </div>
 
-        <div class="testimonials-grid">
+        <div class="testimonials-grid" data-stagger>
           <article class="testimonial-card">
             <div class="stars" aria-label="5 estrellas">★★★★★</div>
             <p class="testimonial-quote">
@@ -383,7 +386,7 @@
     <section id="proceso" class="section process-section">
       <div class="parallax-accent" data-parallax="0.12" aria-hidden="true"></div>
       <div class="container" style="position: relative; z-index: 1;">
-        <div class="section-header">
+        <div class="section-header" data-reveal>
           <span class="eyebrow">Metodología Sin Estrés</span>
           <h2 class="serif section-title">Cómo renovamos tu techo en 4 pasos</h2>
           <p class="section-subtitle">
@@ -391,7 +394,7 @@
           </p>
         </div>
 
-        <div class="process-grid">
+        <div class="process-grid" data-stagger>
           <article class="process-step">
             <span class="process-num">01</span>
             <h3 class="serif" style="font-size: 1.375rem; margin-bottom: 8px;">Inspección con Dron</h3>
@@ -422,22 +425,23 @@
     <section id="zonas" class="section" style="background-color: var(--color-surface); border-top: 1px solid var(--color-border);">
       <div class="container grid-12 ba-grid">
         <div class="zones-media">
-          <div class="parallax-frame">
+          <div class="parallax-frame" data-reveal>
             <img
               src="assets/craftsman.jpg"
               alt="Especialista de GIULIARI'S ROOF verificando la alineación de tejas arquitectónicas en Atlanta"
               data-parallax="-0.08"
+              data-parallax-clamp
             />
           </div>
         </div>
 
-        <div class="zones-info">
+        <div class="zones-info" data-reveal style="--d:150ms">
           <span class="eyebrow">Cobertura en el Área Metropolitana</span>
           <h2 class="serif section-title">Materiales certificados para el clima de Georgia</h2>
           <p class="section-subtitle" style="margin-bottom: var(--space-3);">
             Trabajamos exclusivamente con tejas arquitectónicas y sistemas metálicos clasificados para vientos de hasta 130 mph, humedad extrema y granizo.
           </p>
-          <div class="zones-list">
+          <div class="zones-list" data-stagger>
             <span>Buckhead</span>
             <span>Midtown</span>
             <span>Alpharetta</span>
@@ -459,7 +463,7 @@
          =================================================================== -->
     <section class="section" style="padding-bottom: 0;">
       <div class="container">
-        <div class="cta-band">
+        <div class="cta-band" data-reveal>
           <div>
             <h2 class="serif">¿Listo para proteger tu hogar en Atlanta?</h2>
             <p>Agenda hoy tu inspección gratuita de 21 puntos y recibe un presupuesto claro en menos de 24 horas.</p>

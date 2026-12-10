@@ -2,7 +2,7 @@
    GIULIARI'S ROOF — Design System & Editorial Stylesheet
    Palette: Soft Light (#F8FAFC / #FFFFFF), Blue (#0B3B60), Cyan (#0891B2), Yellow (#F5B700)
    Grid: 1920px max canvas, 12-column grid, 80px side margins, 8px spacing system
-   Typefaces: Playfair Display (Editorial Serif) + Plus Jakarta Sans (UI/Body)
+   Typefaces: Barlow Condensed (headings) + Public Sans (UI/Body)
    ========================================================================== */
 
 :root {
@@ -11,6 +11,8 @@
   --color-blue-dark: #072842;
   --color-blue-soft: #E6F0F7;
   --color-cyan: #0891B2;
+  --color-cyan-text: #0E7490; /* cian oscuro para texto: 5.4:1 sobre blanco */
+  --color-star: #A16207;
   --color-cyan-light: #E0F7FA;
   --color-yellow: #F5B700;
   --color-yellow-hover: #E0A800;
@@ -25,8 +27,8 @@
   --color-border: #E2E8F0;
 
   /* Typography */
-  --font-serif: 'Playfair Display', Georgia, serif;
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Barlow Condensed', 'Arial Narrow', sans-serif; /* titulares (la clase .serif se conserva) */
+  --font-sans: 'Public Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 
   /* 8px Spacing System */
   --space-1: 8px;
@@ -56,6 +58,7 @@
 
   /* Transitions */
   --transition: 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 *, *::before, *::after {
@@ -126,26 +129,22 @@ button {
    ========================================================================== */
 .serif {
   font-family: var(--font-serif);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.12;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.04;
   color: var(--color-blue);
 }
 
 .eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  font-size: 0.8125rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-cyan);
-  margin-bottom: var(--space-2);
+  display: block;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--color-cyan-text);
+  margin-bottom: var(--space-1);
 }
 
 .section-title {
-  font-size: clamp(2.25rem, 3.5vw, 3.5rem);
+  font-size: clamp(2.75rem, 4.2vw, 4.25rem);
   margin-bottom: var(--space-2);
 }
 
@@ -174,19 +173,19 @@ button {
 .btn-primary {
   background-color: var(--color-yellow);
   color: var(--color-blue-dark);
-  box-shadow: 0 4px 14px rgba(245, 183, 0, 0.35);
+  box-shadow: 0 1px 2px rgba(7, 40, 66, 0.18);
 }
 
 .btn-primary:hover {
   background-color: var(--color-yellow-hover);
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(245, 183, 0, 0.45);
+  box-shadow: 0 4px 10px rgba(7, 40, 66, 0.20);
 }
 
 .btn-primary:active {
   background-color: var(--color-yellow-active);
   transform: translateY(1px) scale(0.98);
-  box-shadow: 0 2px 6px rgba(245, 183, 0, 0.3);
+  box-shadow: none;
 }
 
 .btn-secondary {
@@ -196,8 +195,8 @@ button {
 }
 
 .btn-secondary:hover {
-  border-color: var(--color-cyan);
-  color: var(--color-cyan);
+  border-color: var(--color-cyan-text);
+  color: var(--color-cyan-text);
   background-color: var(--color-cyan-light);
   transform: translateY(-2px);
 }
@@ -213,8 +212,7 @@ button {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: rgba(248, 250, 252, 0.92);
-  backdrop-filter: blur(14px);
+  background-color: var(--color-bg);
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -282,7 +280,7 @@ button {
 }
 
 .nav-links a:active {
-  color: var(--color-cyan);
+  color: var(--color-cyan-text);
 }
 
 /* ==========================================================================
@@ -330,7 +328,7 @@ button {
 }
 
 .hero-headline {
-  font-size: clamp(2.75rem, 4.5vw, 4.5rem);
+  font-size: clamp(3.5rem, 6vw, 6rem);
   margin-bottom: var(--space-3);
   color: var(--color-blue);
 }
@@ -360,7 +358,7 @@ button {
 }
 
 .stars {
-  color: var(--color-yellow-hover);
+  color: var(--color-star);
   letter-spacing: 2px;
   font-weight: 700;
 }
@@ -376,36 +374,42 @@ button {
 }
 
 .hero-video-img {
+  position: absolute;
+  left: 0;
+  top: -10%;
   width: 100%;
-  height: 100%;
+  height: 120%;
   object-fit: cover;
-  animation: softKenBurns 18s ease-in-out infinite alternate;
-}
-
-@keyframes softKenBurns {
-  0% { transform: scale(1) translate(0, 0); }
-  100% { transform: scale(1.07) translate(-1%, -1%); }
 }
 
 .hero-media-badge {
   position: absolute;
-  bottom: var(--space-3);
-  left: var(--space-3);
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(8px);
-  padding: 12px 20px;
-  border-radius: var(--radius-md);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--color-blue-dark);
+  padding: 14px var(--space-3);
   display: flex;
   align-items: center;
   gap: 12px;
-  box-shadow: var(--shadow-md);
+}
+
+.badge-title {
+  font-weight: 700;
+  font-size: 0.9375rem;
+  color: #FFFFFF;
+}
+
+.badge-sub {
+  font-size: 0.8125rem;
+  color: #CBD5E1;
 }
 
 .pulse-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background-color: var(--color-cyan);
+  background-color: var(--color-yellow);
 }
 
 /* ==========================================================================
@@ -518,7 +522,7 @@ button {
 
 .service-list li::before {
   content: '✓';
-  color: var(--color-cyan);
+  color: var(--color-cyan-text);
   font-weight: 700;
   margin-right: 8px;
 }
@@ -625,7 +629,7 @@ button {
 }
 
 .ba-label-before { left: var(--space-3); }
-.ba-label-after { right: var(--space-3); background: rgba(8, 145, 178, 0.9); }
+.ba-label-after { right: var(--space-3); background: var(--color-cyan-text); }
 
 /* ==========================================================================
    Instagram Feed Grid
@@ -738,7 +742,6 @@ button {
 .process-step {
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-top: 3px solid var(--color-cyan);
   border-radius: var(--radius-md);
   padding: var(--space-4);
 }
@@ -748,7 +751,7 @@ button {
   font-family: var(--font-serif);
   font-size: 2rem;
   font-weight: 700;
-  color: var(--color-yellow-hover);
+  color: var(--color-blue);
   margin-bottom: var(--space-2);
 }
 
@@ -772,7 +775,8 @@ button {
   width: 100%;
   height: 115%;
   object-fit: cover;
-  will-change: transform;
+  position: relative;
+  top: -7.5%;
 }
 
 .zones-list {
@@ -796,10 +800,12 @@ button {
   .process-grid { grid-template-columns: 1fr; }
   .zones-media, .zones-info { grid-column: 1 / -1; padding-left: 0; }
 }
+
+/* ==========================================================================
+   Final CTA band
    ========================================================================== */
 .cta-band {
   background-color: var(--color-blue);
-  border-left: 6px solid var(--color-yellow);
   color: #FFFFFF;
   border-radius: var(--radius-lg);
   padding: var(--space-10) var(--space-8);
@@ -980,5 +986,60 @@ button {
   }
   .footer-grid {
     grid-template-columns: 1fr 1fr;
+  }
+}
+
+
+/* ==========================================================================
+   Entradas al scroll (se activan solo si el JS corre: html.js)
+   - wipe: la foto del hero se descubre de abajo hacia arriba, como un techo que se instala
+   - el resto sube suavemente; las listas entran escalonadas (retraso máximo 400ms)
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal],
+  .js [data-stagger] > * {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+      opacity 700ms var(--ease-out) var(--d, 0ms),
+      transform 700ms var(--ease-out) var(--d, 0ms),
+      border-color 200ms, background-color 200ms, box-shadow 200ms;
+  }
+
+  .js [data-reveal="wipe"] {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 1100ms var(--ease-out) var(--d, 0ms);
+  }
+
+  .js [data-reveal].is-in,
+  .js [data-stagger] > *.is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  .js [data-reveal="wipe"].is-in {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Movimiento reducido: solo aparece con un fundido corto, sin desplazamiento */
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal],
+  .js [data-stagger] > * {
+    opacity: 0;
+    transition: opacity 250ms ease;
+  }
+
+  .js [data-reveal].is-in,
+  .js [data-stagger] > *.is-in {
+    opacity: 1;
+  }
+
+  .split-char {
+    animation: none;
+    opacity: 1;
+    transform: none;
   }
 }
