@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GIULIARI'S ROOF | Techos y Protección Residencial en Atlanta</title>
+  <meta name="description" content="GIULIARI'S ROOF: Instalación, reparación e inspección de techos en Atlanta, Georgia. Materiales certificados, garantía por escrito y presupuestos transparentes." />
+
+  <!-- Google Fonts: Max 2 Typefaces (Playfair Display + Plus Jakarta Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- =====================================================================
+       STICKY HEADER (Logo + Max 5 Links + 1 Primary CTA)
+       ===================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="logo" aria-label="GIULIARI'S ROOF Inicio">
+        <span class="logo-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5" />
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
+          </svg>
+        </span>
+        <span>GIULIARI'S ROOF</span>
+      </a>
+
+      <nav aria-label="Navegación principal">
+        <ul class="nav-links">
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#antes-despues">Antes y Después</a></li>
+          <li><a href="#instagram">Galería</a></li>
+          <li><a href="#testimonios">Testimonios</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <button type="button" class="btn btn-primary open-booking-btn">
+        Reservar
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================================
+         HERO SECTION (Max 8-word headline + subheadline + CTA + Social Proof)
+         =================================================================== -->
+    <section class="hero">
+      <canvas id="reactbits-bg" aria-hidden="true"></canvas>
+      <div class="container grid-12 hero-grid">
+        <div class="hero-content">
+          <span class="eyebrow">Atlanta, Georgia · Licenciados y Asegurados</span>
+          <h1 class="serif hero-headline" data-split-text>
+            Techos que protegen tu hogar en Atlanta.
+          </h1>
+          <p class="hero-subheadline">
+            Instalación arquitectónica, reparación rápida tras tormentas e inspecciones gratuitas con garantía escrita de hasta 30 años.
+          </p>
+
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary open-booking-btn">
+              Reservar inspección gratis
+            </button>
+            <a href="#servicios" class="btn btn-secondary">
+              Ver precios y servicios
+            </a>
+          </div>
+
+          <div class="social-proof" aria-label="Calificación de clientes">
+            <span class="stars" aria-hidden="true">★★★★★</span>
+            <span><strong>4.9 / 5</strong> · +320 propietarios en Atlanta confían en nosotros</span>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <img
+            src="assets/hero-roof.jpg"
+            alt="Residencia moderna en Atlanta con techo nuevo de tejas arquitectónicas oscuras bajo luz suave de la mañana"
+            class="hero-video-img"
+          />
+          <div class="hero-media-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <div>
+              <div style="font-weight: 700; font-size: 0.875rem; color: var(--color-blue);">Proyecto en Buckhead, Atlanta</div>
+              <div style="font-size: 0.75rem; color: var(--color-text-muted);">Instalación completada en 48 horas</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SERVICES WITH PRICES IN TABS
+         =================================================================== -->
+    <section id="servicios" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Servicios y Tarifas Transparentes</span>
+          <h2 class="serif section-title">Soluciones claras para cada techo</h2>
+          <p class="section-subtitle">
+            Sin costos ocultos ni sorpresas. Selecciona una categoría para conocer nuestros precios base en el área metropolitana de Atlanta.
+          </p>
+        </div>
+
+        <div class="tabs-bar" role="tablist" aria-label="Categorías de servicios">
+          <button class="tab-btn" role="tab" aria-selected="true" aria-controls="tab-instalacion" id="btn-instalacion">
+            Instalación
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-reparacion" id="btn-reparacion">
+            Reparación
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-inspeccion" id="btn-inspeccion">
+            Inspección y Tormentas
+          </button>
+        </div>
+
+        <!-- Tab 1: Instalación -->
+        <div class="tab-panel active" id="tab-instalacion" role="tabpanel" aria-labelledby="btn-instalacion">
+          <article class="service-card">
+            <div>
+              <h3 class="serif" style="font-size: 1.5rem;">Techo Arquitectónico</h3>
+              <div class="service-price">$6,800 <span>desde / casa estándar</span></div>
+              <p class="service-desc">Tejas asfálticas de alta resistencia al viento (130 mph) ideales para el clima húmedo y tormentas de Georgia.</p>
+              <ul class="service-list">
+                <li>Retiro completo del techo anterior</li>
+                <li>Membrana impermeable sintética</li>
+                <li>Garantía de materiales de 30 años</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-primary open-booking-btn" data-service="Techo Arquitectónico">Reservar</button>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <h3 class="serif" style="font-size: 1.5rem;">Techo Metálico Standing Seam</h3>
+              <div class="service-price">$11,500 <span>desde / casa estándar</span></div>
+              <p class="service-desc">Acabado contemporáneo de máxima durabilidad, eficiencia energética y cero mantenimiento visible.</p>
+              <ul class="service-list">
+                <li>Paneles de acero calibre 24</li>
+                <li>Fijación oculta anti-filtraciones</li>
+                <li>Vida útil superior a 50 años</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-primary open-booking-btn" data-service="Techo Metálico">Reservar</button>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <h3 class="serif" style="font-size: 1.5rem;">Canaletas y Ventilación</h3>
+              <div class="service-price">$1,450 <span>desde / sistema completo</span></div>
+              <p class="service-desc">Canaletas continuas de aluminio y ventilación de cumbrera para proteger los cimientos y reducir el calor.</p>
+              <ul class="service-list">
+                <li>Aluminio sin uniones a medida</li>
+                <li>Protectores contra hojas incluidos</li>
+                <li>Instalación en 1 solo día</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-primary open-booking-btn" data-service="Canaletas y Ventilación">Reservar</button>
+          </article>
+        </div>
+
+        <!-- Tab 2: Reparación -->
+        <div class="tab-panel" id="tab-reparacion" role="tabpanel" aria-labelledby="btn-reparacion">
+          <article class="service-card">
+            <div>
+              <h3 class="serif" style="font-size: 1.5rem;">Reparación de Goteras</h3>
+              <div class="service-price">$450 <span>tarifa base</span></div>
+              <p class="service-desc">Localización exacta de filtraciones alrededor de chimeneas, tragaluces y valles con sellado profesional.</p>
+              <ul class="service-list">
+                <li>Diagnóstico con cámara térmica</li>
+                <li>Reemplazo de tapajuntas (flashing)</li>
+                <li>Atención prioritaria en 24h</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-primary open-booking-btn" data-service="Reparación de Goteras">Reservar</button>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <h3 class="serif" style="font-size: 1.5rem;">Reemplazo de Tejas</h3>
+              <div class="service-price">$590 <span>hasta 25 pies²</span></div>
+              <p class="service-desc">Sustitución de tejas levantadas o dañadas por viento igualando el color y perfil original de tu techo.</p>
+              <ul class="service-list">
+                <li>Igualación exacta de color</li>
+                <li>Sellado térmico reforzado</li>
+                <li>Limpieza magnética de clavos</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-primary open-booking-btn" data-service="Reemplazo de Tejas">Reservar</button>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <h3 class="serif" style="font-size: 1.5rem;">Mantenimiento Anual</h3>
+              <div class="service-price">$295 <span>visita única</span></div>
+              <p class="service-desc">Limpieza suave de musgo, revisión de selladores y ajuste de canaletas para extender la vida de tu techo.</p>
+              <ul class="service-list">
+                <li>Reporte fotográfico completo</li>
+                <li>Limpieza de canaletas incluida</li>
+                <li>Sellado preventivo de clavos</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-primary open-booking-btn" data-service="Mantenimiento Anual">Reservar</button>
+          </article>
+        </div>
+
+        <!-- Tab 3: Inspección y Tormentas -->
+        <div class="tab-panel" id="tab-inspeccion" role="tabpanel" aria-labelledby="btn-inspeccion">
+          <article class="service-card">
+            <div>
+              <h3 class="serif" style="font-size: 1.5rem;">Inspección con Dron</h3>
+              <div class="service-price">$0 <span>100% gratuita</span></div>
+              <p class="service-desc">Evaluación detallada de 21 puntos sin compromiso para conocer el estado real de tu techo.</p>
+              <ul class="service-list">
+                <li>Fotografías aéreas de alta resolución</li>
+                <li>Presupuesto escrito al instante</li>
+                <li>Sin presión de venta</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-primary open-booking-btn" data-service="Inspección Gratuita">Reservar</button>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <h3 class="serif" style="font-size: 1.5rem;">Daños por Granizo y Viento</h3>
+              <div class="service-price">$0 <span>asesoría de seguro</span></div>
+              <p class="service-desc">Documentamos los daños y te acompañamos en todo el proceso de reclamación con tu aseguradora.</p>
+              <ul class="service-list">
+                <li>Informe técnico para aseguradoras</li>
+                <li>Presencia en la visita del ajustador</li>
+                <li>Solo pagas tu deducible si aplica</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-primary open-booking-btn" data-service="Daños por Tormenta">Reservar</button>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <h3 class="serif" style="font-size: 1.5rem;">Lona de Emergencia 24/7</h3>
+              <div class="service-price">$350 <span>respuesta inmediata</span></div>
+              <p class="service-desc">Protección temporal inmediata tras caída de ramas o lluvias intensas en cualquier zona de Atlanta.</p>
+              <ul class="service-list">
+                <li>Llegada en menos de 3 horas</li>
+                <li>Descontable del trabajo final</li>
+                <li>Disponible fines de semana</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-primary open-booking-btn" data-service="Emergencia 24/7">Reservar</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         BEFORE / AFTER SLIDER
+         =================================================================== -->
+    <section id="antes-despues" class="section ba-section">
+      <div class="container grid-12 ba-grid">
+        <div class="ba-info">
+          <span class="eyebrow">Transformación Real en Atlanta</span>
+          <h2 class="serif section-title">Antes y después de nuestro trabajo</h2>
+          <p class="section-subtitle" style="margin-bottom: var(--space-4);">
+            Desliza el control para comparar un techo desgastado por la humedad de Georgia frente a nuestra instalación de tejas arquitectónicas de alta durabilidad.
+          </p>
+          <button type="button" class="btn btn-primary open-booking-btn" data-service="Reemplazo Completo">
+            Cotizar mi techo ahora
+          </button>
+        </div>
+
+        <div class="ba-wrapper" id="ba-container">
+          <img
+            src="assets/roof-after.jpg"
+            alt="Techo residencial en Atlanta después de la renovación con tejas arquitectónicas nuevas"
+            class="ba-img"
+          />
+          <div class="ba-before-wrap" id="ba-before-wrap">
+            <img
+              src="assets/roof-before.jpg"
+              alt="Techo residencial antiguo en Atlanta antes de la renovación, con tejas desgastadas"
+            />
+          </div>
+          <span class="ba-label ba-label-before">Antes</span>
+          <span class="ba-label ba-label-after">Después</span>
+          <div class="ba-handle" id="ba-handle">
+            <div class="ba-knob" aria-hidden="true">⇄</div>
+          </div>
+          <input
+            type="range"
+            min="0"
+            max="100"
+            value="50"
+            class="ba-slider-input"
+            id="ba-slider"
+            aria-label="Comparar techo antes y después"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         INSTAGRAM FEED GRID
+         =================================================================== -->
+    <section id="instagram" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">@giuliarisroof.atl</span>
+          <h2 class="serif section-title">Proyectos recientes en Instagram</h2>
+          <p class="section-subtitle">
+            Cada semana documentamos nuestras instalaciones, detalles de acabado y entregas en barrios de todo Atlanta.
+          </p>
+        </div>
+
+        <div class="ig-grid">
+          <a href="#instagram" class="ig-card" aria-label="Ver proyecto en Buckhead">
+            <img src="assets/hero-roof.jpg" alt="Residencia en Buckhead con techo nuevo de tejas oscuras" />
+            <div class="ig-overlay">Buckhead · Techo arquitectónico charcoal + remates en cobre.</div>
+          </a>
+          <a href="#instagram" class="ig-card" aria-label="Ver inspección técnica">
+            <img src="assets/craftsman.jpg" alt="Técnico de GIULIARI'S ROOF inspeccionando tejas recién instaladas" />
+            <div class="ig-overlay">Midtown · Control de calidad en cada cumbrera y ventilación.</div>
+          </a>
+          <a href="#instagram" class="ig-card" aria-label="Ver transformación en Marietta">
+            <img src="assets/roof-after.jpg" alt="Techo renovado en Marietta bajo cielo despejado" />
+            <div class="ig-overlay">Marietta · Renovación completa en 48 horas sin interrupciones.</div>
+          </a>
+          <a href="#instagram" class="ig-card" aria-label="Ver evaluación previa">
+            <img src="assets/roof-before.jpg" alt="Evaluación de techo antiguo con desgaste por humedad" />
+            <div class="ig-overlay">Alpharetta · Diagnóstico gratuito antes de la temporada de lluvias.</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TESTIMONIALS
+         =================================================================== -->
+    <section id="testimonios" class="section" style="background-color: var(--color-surface-alt);">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Voces de Atlanta</span>
+          <h2 class="serif section-title">Lo que dicen nuestros clientes</h2>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card">
+            <div class="stars" aria-label="5 estrellas">★★★★★</div>
+            <p class="testimonial-quote">
+              “El equipo de GIULIARI'S ROOF fue impecable. Terminaron el techo de nuestra casa en dos días, dejaron el jardín más limpio de lo que estaba y el precio fue exactamente el acordado.”
+            </p>
+            <div class="testimonial-author">Carlos Mendoza</div>
+            <div class="testimonial-loc">Propietario en Alpharetta, GA</div>
+          </article>
+
+          <article class="testimonial-card">
+            <div class="stars" aria-label="5 estrellas">★★★★★</div>
+            <p class="testimonial-quote">
+              “Después de una tormenta fuerte tuvimos una gotera en la sala. Vinieron esa misma tarde, nos mostraron fotos reales del daño y gestionaron todo con nuestro seguro.”
+            </p>
+            <div class="testimonial-author">Elena &amp; Mark Vance</div>
+            <div class="testimonial-loc">Propietarios en Buckhead, Atlanta</div>
+          </article>
+
+          <article class="testimonial-card">
+            <div class="stars" aria-label="5 estrellas">★★★★★</div>
+            <p class="testimonial-quote">
+              “Transparencia total desde la inspección gratuita con dron. Se nota la calidad de los materiales y el cuidado estético en cada detalle.”
+            </p>
+            <div class="testimonial-author">Sofía Ramírez</div>
+            <div class="testimonial-loc">Propietaria en Marietta, GA</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         NUESTRO PROCESO (4 PASOS + PARALLAX SUTIL)
+         =================================================================== -->
+    <section id="proceso" class="section process-section">
+      <div class="parallax-accent" data-parallax="0.12" aria-hidden="true"></div>
+      <div class="container" style="position: relative; z-index: 1;">
+        <div class="section-header">
+          <span class="eyebrow">Metodología Sin Estrés</span>
+          <h2 class="serif section-title">Cómo renovamos tu techo en 4 pasos</h2>
+          <p class="section-subtitle">
+            Un proceso ordenado, puntual y limpio de principio a fin para que tu familia no sufra interrupciones.
+          </p>
+        </div>
+
+        <div class="process-grid">
+          <article class="process-step">
+            <span class="process-num">01</span>
+            <h3 class="serif" style="font-size: 1.375rem; margin-bottom: 8px;">Inspección con Dron</h3>
+            <p class="service-desc" style="margin-bottom: 0;">Evaluamos 21 puntos críticos con fotografía aérea de alta resolución sin costo alguno.</p>
+          </article>
+          <article class="process-step">
+            <span class="process-num">02</span>
+            <h3 class="serif" style="font-size: 1.375rem; margin-bottom: 8px;">Propuesta Cerrada</h3>
+            <p class="service-desc" style="margin-bottom: 0;">Recibes un presupuesto detallado por escrito, con opciones de materiales y sin cargos ocultos.</p>
+          </article>
+          <article class="process-step">
+            <span class="process-num">03</span>
+            <h3 class="serif" style="font-size: 1.375rem; margin-bottom: 8px;">Instalación en 48h</h3>
+            <p class="service-desc" style="margin-bottom: 0;">Protegemos tus jardines, instalamos tu techo nuevo y realizamos limpieza magnética de clavos.</p>
+          </article>
+          <article class="process-step">
+            <span class="process-num">04</span>
+            <h3 class="serif" style="font-size: 1.375rem; margin-bottom: 8px;">Garantía Escrita</h3>
+            <p class="service-desc" style="margin-bottom: 0;">Entregamos certificado de garantía de hasta 30 años en materiales y 10 años en mano de obra.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         MATERIALES CERTIFICADOS & ZONAS DE ATLANTA (PARALLAX)
+         =================================================================== -->
+    <section id="zonas" class="section" style="background-color: var(--color-surface); border-top: 1px solid var(--color-border);">
+      <div class="container grid-12 ba-grid">
+        <div class="zones-media">
+          <div class="parallax-frame">
+            <img
+              src="assets/craftsman.jpg"
+              alt="Especialista de GIULIARI'S ROOF verificando la alineación de tejas arquitectónicas en Atlanta"
+              data-parallax="-0.08"
+            />
+          </div>
+        </div>
+
+        <div class="zones-info">
+          <span class="eyebrow">Cobertura en el Área Metropolitana</span>
+          <h2 class="serif section-title">Materiales certificados para el clima de Georgia</h2>
+          <p class="section-subtitle" style="margin-bottom: var(--space-3);">
+            Trabajamos exclusivamente con tejas arquitectónicas y sistemas metálicos clasificados para vientos de hasta 130 mph, humedad extrema y granizo.
+          </p>
+          <div class="zones-list">
+            <span>Buckhead</span>
+            <span>Midtown</span>
+            <span>Alpharetta</span>
+            <span>Marietta</span>
+            <span>Roswell</span>
+            <span>Sandy Springs</span>
+            <span>Decatur</span>
+            <span>Brookhaven</span>
+          </div>
+          <button type="button" class="btn btn-primary open-booking-btn" data-service="Inspección Gratuita">
+            Verificar disponibilidad en mi zona
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         FINAL CTA BAND
+         =================================================================== -->
+    <section class="section" style="padding-bottom: 0;">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <h2 class="serif">¿Listo para proteger tu hogar en Atlanta?</h2>
+            <p>Agenda hoy tu inspección gratuita de 21 puntos y recibe un presupuesto claro en menos de 24 horas.</p>
+          </div>
+          <button type="button" class="btn btn-primary open-booking-btn" style="white-space: nowrap;">
+            Reservar cita ahora
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       FOOTER (Contact, Social Links & Legal)
+       ===================================================================== -->
+  <footer id="contacto" class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="logo" style="color: #FFFFFF; margin-bottom: var(--space-2);">
+            <span class="logo-mark" aria-hidden="true">G</span>
+            <span>GIULIARI'S ROOF</span>
+          </div>
+          <p style="font-size: 0.875rem; color: #CBD5E1; max-width: 320px;">
+            Especialistas en techos residenciales y comerciales en Atlanta, Georgia. Calidad arquitectónica, puntualidad y garantía por escrito.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-title">Contacto</div>
+          <ul class="footer-links">
+            <li>1240 Peachtree St NE, Atlanta, GA 30309</li>
+            <li><a href="tel:+14045550192">(404) 555-0192</a></li>
+            <li><a href="mailto:hola@giuliarisroof.com">hola@giuliarisroof.com</a></li>
+            <li>Lun – Sáb: 7:00 AM – 7:00 PM</li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-title">Redes Sociales</div>
+          <ul class="footer-links">
+            <li><a href="#instagram">Instagram (@giuliarisroof.atl)</a></li>
+            <li><a href="#instagram">Facebook</a></li>
+            <li><a href="#testimonios">Google Reseñas (4.9★)</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-title">Legal</div>
+          <ul class="footer-links">
+            <li><a href="#">Política de Privacidad</a></li>
+            <li><a href="#">Términos de Servicio</a></li>
+            <li>Licencia Estatal GA #RC-88421</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 GIULIARI'S ROOF LLC. Todos los derechos reservados.</span>
+        <span>Atlanta, Georgia · Servicio en Español e Inglés</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       BOOKING MODAL ("Reservar" with Date and Time)
+       ===================================================================== -->
+  <div class="modal-backdrop" id="booking-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="close-modal" aria-label="Cerrar ventana">×</button>
+      <span class="eyebrow">Agenda en Línea</span>
+      <h2 class="serif" id="modal-title" style="font-size: 1.875rem;">Reservar Inspección o Servicio</h2>
+      <p style="font-size: 0.9375rem; color: var(--color-text-muted); margin-top: 4px;">
+        Elige la fecha y hora que mejor te convenga en Atlanta. Te confirmaremos por SMS y correo.
+      </p>
+
+      <form id="booking-form">
+        <div class="form-grid">
+          <div class="form-field full">
+            <label for="service-select">Servicio</label>
+            <select id="service-select" name="service" required>
+              <option value="Inspección Gratuita">Inspección Gratuita con Dron ($0)</option>
+              <option value="Techo Arquitectónico">Instalación Techo Arquitectónico</option>
+              <option value="Techo Metálico">Instalación Techo Metálico</option>
+              <option value="Reparación de Goteras">Reparación de Goteras</option>
+              <option value="Daños por Tormenta">Evaluación Daños por Tormenta</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="booking-date">Fecha preferida</label>
+            <input type="date" id="booking-date" name="date" required />
+          </div>
+
+          <div class="form-field">
+            <label for="booking-time">Hora</label>
+            <select id="booking-time" name="time" required>
+              <option value="08:00 AM">08:00 AM</option>
+              <option value="10:00 AM">10:00 AM</option>
+              <option value="12:30 PM">12:30 PM</option>
+              <option value="03:00 PM">03:00 PM</option>
+              <option value="05:00 PM">05:00 PM</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="client-name">Nombre completo</label>
+            <input type="text" id="client-name" name="name" placeholder="Ej. Ana García" required />
+          </div>
+
+          <div class="form-field">
+            <label for="client-phone">Teléfono (Atlanta)</label>
+            <input type="tel" id="client-phone" name="phone" placeholder="(404) 555-0148" required />
+          </div>
+
+          <div class="form-field full" style="margin-top: var(--space-1);">
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+              Confirmar reserva
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <div id="booking-success" style="display: none; text-align: center; padding: var(--space-4) 0;">
+        <div style="font-size: 2.5rem; color: var(--color-cyan); margin-bottom: 8px;">✓</div>
+        <h3 class="serif" style="font-size: 1.5rem; margin-bottom: 8px;">¡Cita reservada con éxito!</h3>
+        <p id="booking-summary" style="color: var(--color-text-muted); font-size: 0.9375rem; margin-bottom: var(--space-3);"></p>
+        <button type="button" class="btn btn-secondary" id="done-modal">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
